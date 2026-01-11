@@ -1,0 +1,140 @@
+### Health Check
+GET http://localhost:3000/health
+
+### Register a new user
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123",
+  "name": "John Doe"
+}
+
+### Login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### Login with wrong password (should fail)
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "wrongpassword"
+}
+
+### Create a team (requires authentication)
+POST http://localhost:3000/api/teams
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODA3NDgzMiwiZXhwIjoxNzY4Njc5NjMyfQ.NklNgEQuki41S-d7SI-d-bZJgNSMa6zRjO38MHY-qaU
+
+{
+  "name": "Engineering Team",
+  "description": "Our main engineering team"
+}
+
+### Get my teams
+GET http://localhost:3000/api/teams
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODA3NDgzMiwiZXhwIjoxNzY4Njc5NjMyfQ.NklNgEQuki41S-d7SI-d-bZJgNSMa6zRjO38MHY-qaU
+
+### Get specific team by ID
+GET http://localhost:3000/api/teams/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODA3NDgzMiwiZXhwIjoxNzY4Njc5NjMyfQ.NklNgEQuki41S-d7SI-d-bZJgNSMa6zRjO38MHY-qaU
+
+### Register a second user
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "password123",
+  "name": "Jane Smith"
+}
+
+### Add member to team (requires admin role)
+POST http://localhost:3000/api/teams/1/members
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODA3NDgzMiwiZXhwIjoxNzY4Njc5NjMyfQ.NklNgEQuki41S-d7SI-d-bZJgNSMa6zRjO38MHY-qaU
+
+{
+  "userId": 2,
+  "role": "MEMBER"
+}
+
+### Create a project in a team
+POST http://localhost:3000/api/projects
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+{
+  "teamId": 1,
+  "name": "Website Redesign",
+  "description": "Redesign the company website"
+}
+
+### Get all projects in a team
+GET http://localhost:3000/api/projects/team/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+### Get specific project
+GET http://localhost:3000/api/projects/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+### Update a project
+PUT http://localhost:3000/api/projects/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+{
+  "name": "Website Redesign v2",
+  "description": "Updated description"
+}
+
+### Create a task
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+{
+  "projectId": 1,
+  "title": "Design homepage mockup",
+  "description": "Create initial designs for the new homepage",
+  "priority": "HIGH",
+  "status": "TODO",
+  "assigneeIds": [1]
+}
+
+### Get all tasks in a project
+GET http://localhost:3000/api/tasks/project/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+### Get my assigned tasks
+GET http://localhost:3000/api/tasks/my-tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+### Get specific task
+GET http://localhost:3000/api/tasks/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+### Update task status
+PUT http://localhost:3000/api/tasks/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Assign task to users
+PUT http://localhost:3000/api/tasks/1/assign
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc2ODEyOTM5NiwiZXhwIjoxNzY4NzM0MTk2fQ.3KOAbBlIulTpAwFAE1AjKWksRO9cScOPlZUaSjcpZmc
+
+{
+  "userIds": [1, 2]
+}
